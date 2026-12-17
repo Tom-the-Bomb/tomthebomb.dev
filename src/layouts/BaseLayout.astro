@@ -1,4 +1,6 @@
 ---
+import { ClientRouter } from "astro:transitions";
+
 import MainHead from "../components/MainHead.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
@@ -16,6 +18,14 @@ const { title, description } = Astro.props;
 <html lang="en" transition:animate="none">
   <head>
     <MainHead title={title} description={description} />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Long+Cang&family=Quicksand:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+    <ClientRouter />
   </head>
   <body
     class="flex min-h-svh flex-col bg-gray-800 bg-linear-to-tr from-violet-500 to-orange-300 bg-fixed"
@@ -68,9 +78,7 @@ const { title, description } = Astro.props;
       return;
     }
 
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
