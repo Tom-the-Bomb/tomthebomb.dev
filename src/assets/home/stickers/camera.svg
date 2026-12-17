@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 132">
+  <defs>
+    <linearGradient id="front" x1="0" x2="0" y1="46" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34363b" />
+      <stop offset="0.5" stop-color="#232529" />
+      <stop offset="1" stop-color="#141517" />
+    </linearGradient>
+    <linearGradient id="top" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#5a5e65" />
+      <stop offset="1" stop-color="#3a3d43" />
+    </linearGradient>
+    <linearGradient id="grip" x1="12" x2="46" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f1012" />
+      <stop offset="0.35" stop-color="#2a2c31" />
+      <stop offset="0.6" stop-color="#34373c" />
+      <stop offset="1" stop-color="#1a1b1e" />
+    </linearGradient>
+    <linearGradient id="hump" x1="0" x2="0" y1="18" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3f4248" />
+      <stop offset="1" stop-color="#25272b" />
+    </linearGradient>
+    <linearGradient id="edge" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity="0.4" />
+      <stop offset="0.08" stop-color="#000" stop-opacity="0" />
+      <stop offset="0.9" stop-color="#000" stop-opacity="0" />
+      <stop offset="1" stop-color="#000" stop-opacity="0.45" />
+    </linearGradient>
+    <linearGradient id="steel" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f3f4f6" />
+      <stop offset="0.5" stop-color="#a9aeb5" />
+      <stop offset="0.56" stop-color="#868c94" />
+      <stop offset="1" stop-color="#cfd3d8" />
+    </linearGradient>
+    <linearGradient id="knurl" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#1a1b1e" />
+      <stop offset="0.4" stop-color="#55595f" />
+      <stop offset="1" stop-color="#1a1b1e" />
+    </linearGradient>
+    <linearGradient id="barrel" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#0d0e10" />
+      <stop offset="0.35" stop-color="#2f3237" />
+      <stop offset="0.55" stop-color="#3a3d42" />
+      <stop offset="1" stop-color="#0d0e10" />
+    </linearGradient>
+    <radialGradient id="rim" cx="0.4" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#2e3035" />
+      <stop offset="1" stop-color="#0c0d0f" />
+    </radialGradient>
+    <radialGradient id="glass" cx="0.4" cy="0.36" r="0.72">
+      <stop offset="0" stop-color="#2d3a70" />
+      <stop offset="0.4" stop-color="#121838" />
+      <stop offset="0.8" stop-color="#05071a" />
+      <stop offset="1" stop-color="#010205" />
+    </radialGradient>
+    <radialGradient id="deep" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4a2f86" stop-opacity="0.65" />
+      <stop offset="1" stop-color="#4a2f86" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="lamp" cx="0.4" cy="0.35" r="0.6">
+      <stop offset="0" stop-color="#fff6dc" />
+      <stop offset="1" stop-color="#a87b3e" />
+    </radialGradient>
+    <filter id="grain" x="0" y="0" width="1" height="1">
+      <feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="2" seed="3" result="n" />
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.1" result="dots" />
+      <feComposite in="dots" in2="SourceGraphic" operator="in" />
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" /></filter>
+    <clipPath id="body"><path d="M13 46 H147 V108 Q147 120 135 120 H25 Q13 120 13 108 Z" /></clipPath>
+    <clipPath id="leather"><path d="M13 60 H147 V108 Q147 120 135 120 H25 Q13 120 13 108 Z" /></clipPath>
+    <g id="shape">
+      <path d="M17 38 H143 Q147 38 147 46 V108 Q147 120 135 120 H25 Q13 120 13 108 V46 Q13 38 17 38 Z" />
+      <path d="M66 44 L71 19 Q72 14 77 14 H97 Q102 14 103 19 L108 44 Z" />
+      <rect x="77" y="9" width="20" height="7" rx="1.5" />
+      <rect x="117" y="27" width="22" height="13" rx="4" />
+      <rect x="20" y="29" width="18" height="11" rx="4" />
+      <rect x="8" y="48" width="7" height="10" rx="2.5" />
+      <rect x="145" y="48" width="7" height="10" rx="2.5" />
+      <g transform="translate(87 80) scale(0.9) translate(-87 -80)"><circle cx="87" cy="78" r="41" /><circle cx="87" cy="85" r="41" /></g>
+    </g>
+  </defs>
+
+  <use href="#shape" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" />
+
+  <path d="M9.5 49 h5 v8 h-5 Q8 57 8 53 Q8 49 9.5 49 Z" fill="url(#steel)" />
+  <path d="M150.5 49 h-5 v8 h5 Q152 57 152 53 Q152 49 150.5 49 Z" fill="url(#steel)" />
+
+  <path d="M17 38 H143 Q147 38 147 46 H13 Q13 38 17 38 Z" fill="url(#top)" />
+  <path d="M19 39.2 H141" stroke="#9aa0a7" stroke-width="0.7" opacity="0.6" />
+
+  <rect x="118" y="32" width="20" height="8" rx="1.4" fill="url(#knurl)" />
+  <path d="M120 32.4 v7.2 M122.2 32.4 v7.2 M124.4 32.4 v7.2 M126.6 32.4 v7.2 M128.8 32.4 v7.2 M131 32.4 v7.2 M133.2 32.4 v7.2 M135.4 32.4 v7.2" stroke="#0e0f11" stroke-width="0.7" opacity="0.85" />
+  <ellipse cx="128" cy="32" rx="10" ry="2.6" fill="#2b2d31" stroke="#71767d" stroke-width="0.6" />
+  <ellipse cx="128" cy="31.6" rx="3" ry="1" fill="#4a4d53" />
+  <path d="M122.5 32.4 h2 M131.5 32.4 h2" stroke="#e6e7ea" stroke-width="0.6" />
+
+  <ellipse cx="29" cy="38.8" rx="9" ry="2.4" fill="url(#steel)" />
+  <rect x="24" y="33.6" width="10" height="5" fill="#1b1c1f" />
+  <ellipse cx="29" cy="33.6" rx="5" ry="1.5" fill="#3b3e44" stroke="#0e0f11" stroke-width="0.5" />
+  <path d="M37 38.4 l5 -1.4" stroke="#cdd1d6" stroke-width="1.6" stroke-linecap="round" />
+
+  <path d="M66 44 L71 19 Q72 14 77 14 H97 Q102 14 103 19 L108 44 Z" fill="url(#hump)" />
+  <path d="M71 19 Q72 14 77 14 H97 Q102 14 103 19 L102.2 22 H71.8 Z" fill="url(#top)" />
+  <rect x="78" y="10" width="18" height="5" rx="1" fill="url(#steel)" />
+  <rect x="80" y="11.4" width="14" height="2.2" rx="0.5" fill="#3d4046" />
+  <rect x="79" y="27" width="16" height="7" rx="1.6" fill="#141517" />
+  <rect x="80" y="28" width="14" height="1.6" rx="0.8" fill="#fff" opacity="0.08" />
+
+  <path d="M13 46 H147 V108 Q147 120 135 120 H25 Q13 120 13 108 Z" fill="url(#front)" />
+  <path d="M13 46 H40 Q46 46 46 54 V112 Q46 120 38 120 H25 Q13 120 13 108 Z" fill="url(#grip)" />
+  <g clip-path="url(#leather)">
+    <rect x="13" y="60" width="134" height="60" fill="#000" filter="url(#grain)" opacity="0.55" />
+  </g>
+  <path d="M46 60.5 H147" stroke="#53575e" stroke-width="0.6" opacity="0.6" />
+  <path d="M13 46 H147 V108 Q147 120 135 120 H25 Q13 120 13 108 Z" fill="url(#edge)" />
+  <path d="M15 47.2 H145" stroke="#7d828a" stroke-width="0.7" opacity="0.6" />
+  <path d="M19 49 L27 53.5" stroke="#b3202c" stroke-width="1.5" stroke-linecap="round" />
+  <rect x="27" y="47.6" width="13" height="3.6" rx="1.2" fill="url(#knurl)" />
+  <circle cx="38" cy="56.5" r="2.2" fill="url(#lamp)" stroke="#0d0e10" stroke-width="0.5" />
+  <circle cx="37.4" cy="55.9" r="0.7" fill="#fff" opacity="0.9" />
+  <ellipse cx="50" cy="76" rx="1.8" ry="3" fill="#2a2c31" stroke="#0b0c0e" stroke-width="0.5" />
+  <ellipse cx="50" cy="86" rx="1.8" ry="3" fill="#2a2c31" stroke="#0b0c0e" stroke-width="0.5" />
+  <circle cx="132" cy="92" r="3.6" fill="url(#knurl)" stroke="#0b0c0e" stroke-width="0.5" />
+
+  <g clip-path="url(#body)"><ellipse cx="89" cy="92" rx="44" ry="40" fill="#000" opacity="0.3" filter="url(#soft)" /></g>
+  <g transform="translate(87 80) scale(0.9) translate(-87 -80)">
+  <circle cx="87" cy="78" r="41" fill="url(#steel)" />
+  <path d="M46 78 A41 41 0 0 1 128 78 V85 A41 41 0 0 0 46 85 Z" fill="url(#barrel)" />
+  <path d="M46 85 A41 41 0 0 1 128 85" fill="none" stroke="#0a0b0c" stroke-width="7" stroke-dasharray="0.8 1" transform="translate(0 -3.6)" opacity="0.85" />
+  <circle cx="87" cy="85" r="41" fill="url(#rim)" />
+  <circle cx="87" cy="85" r="40.4" fill="none" stroke="#fff" stroke-width="0.6" opacity="0.2" />
+  <circle cx="87" cy="85" r="35.5" fill="#141518" stroke="#3e4147" stroke-width="0.8" />
+  <circle cx="87" cy="85" r="33.4" fill="none" stroke="#e8e9eb" stroke-width="0.6" stroke-dasharray="0.7 2.4 2 2.4 0.7 7" opacity="0.38" />
+  <circle cx="87" cy="85" r="31.2" fill="#08090b" />
+  <circle cx="87" cy="85" r="28.4" fill="url(#glass)" />
+  <circle cx="87" cy="85" r="21" fill="none" stroke="#2b3a7c" stroke-width="0.8" opacity="0.5" />
+  <circle cx="87" cy="85" r="13" fill="url(#deep)" />
+  <circle cx="87" cy="85" r="13" fill="none" stroke="#3a4890" stroke-width="0.6" opacity="0.45" />
+  <path d="M87 78.6 l5.6 3.2 v6.4 l-5.6 3.2 l-5.6 -3.2 v-6.4 Z" fill="#010102" opacity="0.85" />
+  <path d="M64 75 A25 25 0 0 1 82 60.4" fill="none" stroke="#c38cff" stroke-width="2.4" stroke-linecap="round" opacity="0.42" />
+  <path d="M103 103 A22 22 0 0 1 92 106.6" fill="none" stroke="#4fe0a8" stroke-width="1.8" stroke-linecap="round" opacity="0.32" />
+  <path d="M97 71.5 A15 15 0 0 1 101.5 76" fill="none" stroke="#ffb35c" stroke-width="1.3" stroke-linecap="round" opacity="0.45" />
+  <path d="M66 73 Q71 64 81 61.5 Q73 68.5 70.5 76 Z" fill="#fff" opacity="0.55" />
+  <circle cx="78" cy="74" r="1.9" fill="#fff" opacity="0.95" />
+  <circle cx="96.5" cy="95" r="1.1" fill="#fff" opacity="0.45" />
+  </g>
+</svg>

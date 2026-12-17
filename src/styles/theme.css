@@ -1,0 +1,331 @@
+@import "tailwindcss" source(none);
+
+@source "../components/home";
+@source "../pages/index.astro";
+
+@custom-variant phone (@media (max-width: 700px));
+
+@theme {
+  --color-ink: #111316;
+  --color-soft: #5b626b;
+  --color-paper: #ecebe7;
+  --color-print: #fbfaf7;
+  --color-tile: #fff;
+  --color-rule: rgb(17 19 22 / 0.1);
+  --color-hair: rgb(17 19 22 / 0.07);
+  --color-line: rgb(17 19 22 / 0.28);
+  --color-low: rgb(17 19 22 / 0.1);
+  --color-drop: rgb(17 19 22 / 0.24);
+
+  --spacing-gutter: 2.75vw;
+  --spacing-col: 7.875vw;
+  --spacing-bar: 4.5rem;
+
+  --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-archivo);
+  --font-zh: var(--font-noto-serif-sc);
+}
+
+/* the page's 12 columns, between the margins */
+@utility page-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  padding-inline: var(--spacing-gutter);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    font-size: clamp(13px, min(1.1111vw, 2.0253vh), 24px);
+
+    /* a phone reads at its own size, with wider margins, six columns and a shorter bar */
+    @variant phone {
+      font-size: 16px;
+      --spacing-gutter: 5.5vw;
+      --spacing-col: 7.4167vw;
+      --spacing-bar: 4rem;
+    }
+
+    /* the light over the page, from the upper left */
+    --light:
+      radial-gradient(
+        120% 90% at 4% -14%,
+        rgb(255 255 255 / 0.55),
+        transparent 62%
+      ),
+      radial-gradient(
+        90% 90% at 106% 114%,
+        rgb(17 19 22 / 0.07),
+        transparent 70%
+      );
+  }
+
+  html {
+    background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27280%27 height=%27280%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.85%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0.07 0 0 0 0 0.07 0 0 0 0 0.08 0 0 0 0.09 -0.02%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")
+      var(--color-paper);
+    scroll-padding-top: var(--spacing-bar);
+  }
+
+  body {
+    overflow-x: clip;
+    color: var(--color-ink);
+    font: 450 1rem/1.5 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  [lang="zh"] {
+    font-family: var(--font-zh);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  h2 {
+    grid-column: 1 / 7;
+    font-size: 4.25rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    text-shadow: 0.05rem 0.08rem 0.1rem rgb(17 19 22 / 0.08);
+
+    @variant phone {
+      grid-column: 1 / -1;
+      justify-self: start;
+      font-size: 3.25rem;
+    }
+  }
+}
+
+/* outside the layers, so a control can still keep a fade of its own: an !important in a layer beats every one outside it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  /* the wordmark, in the header and the footer */
+  .mark {
+    font-size: 1.0625rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+
+  /* a control led by a small printed tile of what it opens, its label underlined */
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--color-ink);
+    font-size: 1.06rem;
+    font-weight: 550;
+    line-height: 2;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .ico {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.5em;
+    height: 1.5em;
+    border-radius: 0.36em;
+    background: #17191c;
+    color: #fff;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      0.03em 0.06em 0.1em var(--color-drop);
+    rotate: var(--r, -4deg);
+    transition:
+      translate 0.4s var(--ease-glide),
+      rotate 0.4s var(--ease-glide);
+
+    & svg {
+      width: 0.95em;
+      height: 0.95em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    & + span {
+      text-decoration: underline;
+      text-decoration-thickness: 0.06em;
+      text-underline-offset: 0.24em;
+      text-decoration-color: var(--color-line);
+      transition: text-decoration-color 0.25s;
+    }
+  }
+
+  .link:is(:hover, :focus-visible) .ico {
+    translate: 0 -0.08em;
+    rotate: 0deg;
+
+    & + span {
+      text-decoration-color: var(--color-ink);
+    }
+  }
+
+  /* where the glass stands a fin out of the page: a column line, its length, and --z, how far it stands out in rem */
+  .fin {
+    position: absolute;
+    top: var(--up, -1.5rem);
+    bottom: var(--down, -1.5rem);
+    left: 0;
+    width: 0.6rem;
+    translate: -50% 0;
+    pointer-events: none;
+
+    &.last {
+      left: 100%;
+    }
+  }
+
+  /* a fin lying across */
+  .rail {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0.6rem;
+    translate: 0 -50%;
+    pointer-events: none;
+
+    &.low {
+      top: 100%;
+    }
+  }
+
+  /* the glass draws these itself; until it is up they stand in as grey shapes */
+  .slab,
+  .home,
+  .seat {
+    background: #d6d5d0;
+
+    .glassy & {
+      background: none;
+    }
+  }
+
+  /* what you grab a block by, laid over it */
+  .hit {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 6;
+    border-radius: 22%;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-drag: none;
+
+    &.held {
+      cursor: grabbing;
+    }
+  }
+
+  /* the light the slab throws on the page, in its cover's colour */
+  .glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 4;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    transition: --glow 0.9s;
+  }
+}
+
+@property --glow {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+/* the load-in: .load holds the page back until the fonts and the glass are ready, then .play runs it once */
+
+.load:not(.play) :is(.top, .hero, .about, .glass, .glow) {
+  opacity: 0;
+}
+
+/* each part keeps its own layer until the last block is down: giving one up redraws its words, right as the blocks fall past them */
+.load :is(.say .c, .glow, .under, .me, .about, .glass, .top) {
+  will-change: opacity, translate;
+}
+
+.play {
+  --k: 1;
+
+  @variant phone {
+    --k: 0.75;
+  }
+}
+
+.play :is(.say .c, .glow, .under, .me, .about) {
+  animation: rise calc(var(--k) * 0.85s) var(--ease-glide)
+    calc(var(--k) * var(--wait)) both;
+}
+
+/* the glass only fades in: the slab and the blocks bring themselves in */
+.play .glass {
+  animation: fade calc(var(--k) * 0.3s) ease-out calc(var(--k) * 0.6s) both;
+}
+
+.play .top {
+  animation: fade calc(var(--k) * 0.5s) ease-out calc(var(--k) * 0.8s) both;
+}
+
+.say .c {
+  --wait: 0.55s;
+}
+
+.glow {
+  --wait: 0.6s;
+}
+
+.under {
+  --wait: 0.64s;
+}
+
+.me {
+  --wait: 0.66s;
+}
+
+.about {
+  --wait: 0.7s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 60vh;
+  }
+  25% {
+    opacity: 1;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
