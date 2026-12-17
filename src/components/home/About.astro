@@ -1,0 +1,184 @@
+---
+import yunnan from "../../assets/home/photos/yunnan.webp";
+import lineage from "../../assets/home/marks/lineage.svg?url";
+import waterloo from "../../assets/home/logos/waterloo.svg?url";
+import viggle from "../../assets/home/logos/viggle.svg?url";
+import camera from "../../assets/home/stickers/camera.svg?url";
+import clownfish from "../../assets/home/stickers/clownfish.png";
+
+/** each fact's mark is a sticker cut to its own shape, pressed flat, a little crooked */
+const FACTS = [
+  { text: "Computer engineering at Waterloo", src: waterloo, kind: "crest" },
+  { text: "Now at Viggle AI", src: viggle, tilt: 4 },
+  { text: "Shooting on a Nikon Z5II", src: camera, tilt: -3, size: [160, 132] },
+  {
+    text: "Over five years of aquariums",
+    src: clownfish.src,
+    tilt: 6,
+    kind: "fish",
+    size: [clownfish.width, clownfish.height],
+  },
+];
+---
+
+<section
+  class="about page-grid phone:py-16 relative pt-38 pb-24"
+  id="about"
+  aria-labelledby="about-h"
+>
+  <h2 id="about-h" class="phone:pb-10 pb-18">About</h2>
+  <p class="intro">
+    I study computer engineering at the University of Waterloo. Most of what I
+    build starts with something I’m already into, like <a
+      class="chip"
+      href="#photos"
+      ><img
+        class="photo"
+        src={yunnan.src}
+        alt=""
+        width={yunnan.width}
+        height={yunnan.height}
+      />photos</a
+    >, <a class="chip" href="#lineage"
+      ><img class="logo" src={lineage} alt="" width="64" height="64" />metro
+      maps</a
+    > or math.
+  </p>
+  <ul class="facts">
+    {
+      FACTS.map(({ text, src, tilt, kind, size }) => (
+        <li style={tilt != null ? `--r: ${tilt}deg` : undefined}>
+          <img
+            class={kind}
+            src={src}
+            alt=""
+            width={size?.[0]}
+            height={size?.[1]}
+          />
+          {text}
+        </li>
+      ))
+    }
+  </ul>
+  <i class="fin phone:hidden" aria-hidden="true"></i>
+</section>
+
+<style>
+  @reference "../../styles/theme.css";
+
+  /* the intro set as one big statement, with the facts beside it past a fin; it starts just under the fold, which sits 7rem below the hero */
+  .intro {
+    grid-column: 1 / 9;
+    padding-right: 4.5rem;
+    font-size: 2.6rem;
+    font-weight: 500;
+    line-height: 1.24;
+    letter-spacing: -0.03em;
+    text-wrap: pretty;
+
+    @variant phone {
+      grid-column: 1 / -1;
+      padding: 0;
+      font-size: 1.5rem;
+      line-height: 1.28;
+    }
+  }
+
+  /* a link in the statement carries a small piece of what it points to, sat on the baseline */
+  .chip {
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.16em;
+    text-decoration-color: var(--color-line);
+    transition: text-decoration-color 0.25s;
+
+    & img {
+      display: inline-block;
+      width: auto;
+      height: 0.8em;
+      margin: 0 0.2em 0 0.04em;
+      vertical-align: baseline;
+      rotate: -4deg;
+      transition:
+        translate 0.4s var(--ease-glide),
+        rotate 0.4s var(--ease-glide);
+    }
+
+    & .photo {
+      padding: 0.05em;
+      border-radius: 1px;
+      background: var(--color-print);
+      box-shadow:
+        0 0 0 1px rgb(17 19 22 / 0.06),
+        0.03em 0.05em 0.08em var(--color-drop);
+    }
+
+    & .logo {
+      rotate: 4deg;
+      border-radius: 0.2em;
+      box-shadow: 0.03em 0.05em 0.08em var(--color-drop);
+    }
+
+    &:is(:hover, :focus-visible) {
+      text-decoration-color: var(--color-ink);
+
+      & img {
+        translate: 0 -0.06em;
+        rotate: 0deg;
+      }
+    }
+  }
+
+  /* the list keeps the margins a list has by default */
+  .facts {
+    display: grid;
+    grid-column: 9 / -1;
+    align-content: start;
+    gap: 1.35rem;
+    margin-block: 1em;
+    padding: 0.45rem 0 0 3rem;
+    font-weight: 500;
+    line-height: 1.3;
+
+    & li {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    & img {
+      flex: none;
+      width: 2.75rem;
+      height: 2.5rem;
+      object-fit: contain;
+      filter: drop-shadow(0 0.03rem 0.03rem rgb(17 19 22 / 0.24))
+        drop-shadow(0.06rem 0.16rem 0.22rem rgb(17 19 22 / 0.16));
+      rotate: var(--r, -5deg);
+    }
+
+    & .crest {
+      width: 2.5rem;
+      margin-inline: 0.125rem;
+      padding: 0.13rem;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    & .fish {
+      width: 3.2rem;
+      height: 2.6rem;
+      margin-inline: -0.225rem;
+    }
+
+    @variant phone {
+      grid-column: 1 / -1;
+      padding: 2.5rem 0 0;
+    }
+  }
+
+  .fin {
+    grid-area: 2 / 9 / 3 / 10;
+    --z: 5.5;
+  }
+</style>

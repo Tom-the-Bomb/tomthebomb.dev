@@ -1,0 +1,364 @@
+---
+import { ALBUMS, EXIF, TANK } from "../../data/home";
+import ArrowLink from "./ArrowLink.astro";
+---
+
+<section
+  class="photos page-grid phone:py-16 relative items-start py-24"
+  id="photos"
+  aria-labelledby="photos-h"
+>
+  <h2 id="photos-h" class="self-baseline">Photos</h2>
+  <p class="note">
+    Architecture, streets, skylines, wildlife and macro, now on a Nikon Z5II
+    with a 24&#8209;120mm.
+  </p>
+  <ArrowLink class="all self-baseline" href="/photography"
+    >All 21 albums</ArrowLink
+  >
+
+  <ol class="albums">
+    {
+      ALBUMS.map(({ zh, name, photo }, i) => (
+        <li class:list={["album", { lead: i === 0 }]}>
+          {i === 0 && <i class="fin phone:hidden" aria-hidden="true" />}
+          <figure>
+            <img
+              class="print"
+              src={photo.src}
+              alt={name}
+              width={photo.width}
+              height={photo.height}
+            />
+            <figcaption>
+              <span lang="zh">{zh}</span> {name}
+            </figcaption>
+          </figure>
+          {i === 0 && (
+            <p class="exif">
+              {EXIF.map((v) => (
+                <span>{v}</span>
+              ))}
+            </p>
+          )}
+          {(i === 0 || i === ALBUMS.length - 1) && (
+            <i class="fin last phone:hidden" aria-hidden="true" />
+          )}
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="tank">
+    <div class="say-tank">
+      <h3>Aquariums</h3>
+      <p>
+        Over five years of fish, plants, shrimp and corals, in fresh and salt
+        water, plus a pond outside.
+      </p>
+      <ArrowLink class="mt-5" href="/photography/aquaria"
+        >Aquarium photos</ArrowLink
+      >
+    </div>
+    <div class="glass-tank">
+      <i class="fin phone:hidden" aria-hidden="true"></i>
+      <i class="rail phone:hidden" aria-hidden="true"></i>
+      <i class="rail low phone:hidden" aria-hidden="true"></i>
+      {
+        TANK.map(({ name, photo }) => (
+          <figure>
+            <img
+              class="print"
+              src={photo.src}
+              alt={name}
+              width={photo.width}
+              height={photo.height}
+            />
+            <figcaption>{name}</figcaption>
+          </figure>
+        ))
+      }
+      <i class="fin last phone:hidden" aria-hidden="true"></i>
+    </div>
+  </div>
+</section>
+
+<style>
+  @reference "../../styles/theme.css";
+
+  /* one lead album between tall fins, the rest staggered round it; the aquariums in a tank of their own */
+  .note {
+    grid-column: 1 / 7;
+    grid-row: 2;
+    max-width: 26em;
+    margin-top: 1.25rem;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    text-wrap: pretty;
+
+    @variant phone {
+      grid-column: 1 / -1;
+      justify-self: start;
+      margin-top: 0.75rem;
+    }
+  }
+
+  .all {
+    grid-column: 11 / -1;
+    grid-row: 1;
+    justify-self: end;
+
+    @variant phone {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      justify-self: start;
+      margin-top: 0.75rem;
+    }
+  }
+
+  .albums {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    grid-template-rows: auto auto;
+    row-gap: 4rem;
+    align-items: start;
+    margin-top: 4.5rem;
+
+    @variant phone {
+      row-gap: 2.5rem;
+      margin-top: 2.5rem;
+    }
+  }
+
+  .album {
+    position: relative;
+    padding: 0 3.25rem 0 3rem;
+
+    & figure {
+      width: var(--w);
+    }
+  }
+
+  /* the fins lean left as they rise, so a bay keeps more room on its right */
+  .album.lead {
+    grid-column: 5 / 10;
+    grid-row: 1 / 3;
+    align-self: stretch;
+    display: grid;
+    align-content: center;
+    --w: 25.5rem;
+    --z: 6.5;
+    --up: -2rem;
+    --down: -1rem;
+  }
+
+  .album:nth-child(2) {
+    grid-column: 1 / 5;
+    grid-row: 1;
+    padding-left: 2.25rem;
+    --w: 15rem;
+  }
+
+  .album:nth-child(3) {
+    grid-column: 10 / 13;
+    grid-row: 1;
+    justify-self: end;
+    margin-top: 1.5rem;
+    padding-right: 2.75rem;
+    --w: 12.5rem;
+  }
+
+  .album:nth-child(4) {
+    grid-column: 1 / 5;
+    grid-row: 2;
+    justify-self: end;
+    margin-top: 2.5rem;
+    padding-right: 5.5rem;
+    --w: 13rem;
+  }
+
+  .album:nth-child(5) {
+    grid-column: 10 / 13;
+    grid-row: 2;
+    --w: 14rem;
+    --z: 4;
+    --up: -3rem;
+    --down: 1rem;
+  }
+
+  /* on a phone the albums pair up under the lead */
+  .albums .album {
+    @variant phone {
+      grid-column: span 6;
+      grid-row: auto;
+      margin-top: 0;
+      padding: 0;
+      --w: 100%;
+    }
+  }
+
+  .albums .lead {
+    @variant phone {
+      grid-column: 1 / -1;
+      justify-content: start;
+      --w: 82%;
+    }
+  }
+
+  .albums .album:nth-child(3),
+  .albums .album:nth-child(5) {
+    @variant phone {
+      margin-top: 3rem;
+      padding-left: 0.75rem;
+    }
+  }
+
+  .albums .album:nth-child(2),
+  .albums .album:nth-child(4) {
+    @variant phone {
+      padding-right: 0.75rem;
+    }
+  }
+
+  /* a print on the page: it lifts toward the pointer */
+  .print {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 0.5rem;
+    border-radius: 2px;
+    background: var(--color-print);
+    box-shadow:
+      0 0 0 1px rgb(17 19 22 / 0.06),
+      0.064rem 0.1rem 0.16rem var(--color-low),
+      0.45rem 0.7rem 1.2rem -0.5rem var(--color-drop);
+    transition:
+      translate 0.5s var(--ease-glide),
+      box-shadow 0.5s var(--ease-glide);
+
+    &:hover {
+      translate: -0.12rem -0.3rem;
+      box-shadow:
+        0 0 0 1px rgb(17 19 22 / 0.06),
+        0.064rem 0.1rem 0.16rem var(--color-low),
+        0.9rem 1.4rem 2rem -0.7rem var(--color-drop);
+    }
+  }
+
+  figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    margin-top: 1rem;
+    font-weight: 500;
+
+    & [lang] {
+      font-size: 0.94em;
+    }
+  }
+
+  .lead figcaption {
+    margin-top: 1.25rem;
+    font-size: 1.6rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .exif {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+    color: var(--color-soft);
+    font-size: 0.94rem;
+    font-variant-numeric: tabular-nums;
+
+    @variant phone {
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+    }
+  }
+
+  .tank {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: start;
+    margin-top: 8rem;
+
+    @variant phone {
+      margin-top: 4.5rem;
+    }
+  }
+
+  .say-tank {
+    grid-column: 1 / 4;
+    padding-right: 2.75rem;
+
+    & h3 {
+      font-size: 2rem;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    & p {
+      margin-top: 0.75rem;
+      text-wrap: pretty;
+    }
+
+    @variant phone {
+      grid-column: 1 / -1;
+      padding: 0;
+    }
+  }
+
+  .glass-tank {
+    position: relative;
+    display: flex;
+    grid-column: 4 / -1;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 3.75rem 3.25rem 3rem 3rem;
+    --z: 3.2;
+    --up: 0rem;
+    --down: 0rem;
+
+    & figure:nth-of-type(1) {
+      width: 19rem;
+    }
+
+    & figure:nth-of-type(2) {
+      width: 12rem;
+      margin-top: 8rem;
+    }
+
+    & figure:nth-of-type(3) {
+      width: 15.5rem;
+      margin-top: 2.5rem;
+    }
+
+    & figcaption {
+      margin-top: 0.55rem;
+      color: #3a4047;
+      font-size: 0.94rem;
+    }
+
+    @variant phone {
+      grid-column: 1 / -1;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.75rem;
+      padding: 0;
+
+      & figure:nth-of-type(n) {
+        width: calc(50% - 0.5rem);
+        margin-top: 0;
+      }
+
+      & figure:nth-of-type(1) {
+        width: 78%;
+      }
+    }
+  }
+</style>

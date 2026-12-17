@@ -1,0 +1,306 @@
+---
+import { LINKS, PROJECTS } from "../../data/home";
+import ArrowLink from "./ArrowLink.astro";
+import StackIcons from "./StackIcons.astro";
+---
+
+<section
+  class="projects page-grid phone:py-16 relative py-24"
+  id="projects"
+  aria-labelledby="projects-h"
+>
+  <div class="head">
+    <h2 id="projects-h">Projects</h2>
+    <ArrowLink
+      class="all"
+      href={`${LINKS.github}?tab=repositories`}
+      target="_blank"
+      rel="noopener">All 41 on GitHub</ArrowLink
+    >
+  </div>
+  <ol class="bays">
+    {
+      PROJECTS.map(({ name, line, what, tools, href, layout, fins, id }) => (
+        <li class:list={["bay", layout]} id={id}>
+          {fins[0] && <i class="fin phone:hidden" aria-hidden="true" />}
+          <span class="seat" />
+          <h3>{name}</h3>
+          <p class="line">{line}</p>
+          <p class="what">{what}</p>
+          <div class="foot">
+            <StackIcons tools={tools} />
+            {href ? (
+              <ArrowLink
+                variant="open"
+                href={href}
+                target="_blank"
+                rel="noopener"
+              >
+                Open
+              </ArrowLink>
+            ) : (
+              <p class="state">Not public yet</p>
+            )}
+          </div>
+          {fins[1] && <i class="fin last phone:hidden" aria-hidden="true" />}
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  @reference "../../styles/theme.css";
+
+  .head {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    padding-bottom: 4.5rem;
+
+    @variant phone {
+      padding-bottom: 2.5rem;
+    }
+  }
+
+  .all {
+    grid-column: 11 / -1;
+    justify-self: end;
+
+    @variant phone {
+      grid-column: 1 / -1;
+      justify-self: start;
+      margin-top: 0.75rem;
+    }
+  }
+
+  /* one bay each, between fins */
+  .bays {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    grid-template-rows: auto auto;
+    row-gap: 4.5rem;
+    align-items: start;
+
+    @variant phone {
+      row-gap: 3.5rem;
+    }
+  }
+
+  /* text keeps clear of the left fin's shadow and of the right fin's lean */
+  .bay {
+    position: relative;
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "seat h" "seat line" "what what" "foot foot";
+    column-gap: 2.25rem;
+    padding: 0 3.25rem 0 3rem;
+  }
+
+  .fin {
+    width: 0.8rem;
+  }
+
+  .bay:nth-child(1) {
+    grid-column: 1 / 6;
+    grid-row: 1;
+    padding-left: 2.25rem;
+    --z: 4.5;
+    --up: -1rem;
+    --down: -2.5rem;
+  }
+
+  .bay:nth-child(2) {
+    grid-column: 6 / 9;
+    grid-row: 1 / 3;
+    align-self: stretch;
+    align-content: center;
+    padding-right: 4rem;
+    --z: 6.6;
+    --up: -2rem;
+    --down: -1rem;
+  }
+
+  .bay:nth-child(3) {
+    grid-column: 9 / 13;
+    grid-row: 1;
+    margin-top: 2.5rem;
+    --z: 5;
+    --up: -1.5rem;
+    --down: -1rem;
+
+    & .last {
+      --z: 3.5;
+      --up: 2rem;
+      --down: 2rem;
+    }
+  }
+
+  .bay:nth-child(4) {
+    grid-column: 2 / 6;
+    grid-row: 2;
+    --z: 5;
+    --up: -1.5rem;
+    --down: -1.5rem;
+  }
+
+  .bay:nth-child(5) {
+    grid-column: 9 / 13;
+    grid-row: 2;
+    margin-top: 1.5rem;
+    --z: 5.5;
+    --up: -1rem;
+    --down: -2rem;
+
+    & .last {
+      --z: 6.3;
+      --up: -2rem;
+      --down: 1rem;
+    }
+  }
+
+  .stack {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas: "seat" "h" "line" "what" "foot";
+
+    & .seat {
+      margin: 0 0 2.5rem 0.5rem;
+    }
+  }
+
+  /* the cube leans on the fin to its right, its top edge against the fin's top */
+  .flip {
+    grid-template-columns: 1fr 7.5rem;
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas: "h seat" "line seat" "what seat" "foot seat";
+
+    & .seat {
+      margin-right: calc(0.4rem - 3.25rem);
+      justify-self: end;
+    }
+  }
+
+  .bay:nth-child(5).flip {
+    grid-template-areas: "h seat" "line seat" "what what" "foot foot";
+  }
+
+  .bay:nth-child(3),
+  .bay:nth-child(5) {
+    grid-template-rows: 1fr auto;
+  }
+
+  .bay:not(.flip, .stack) h3,
+  .bay:nth-child(5) h3 {
+    align-self: end;
+  }
+
+  .bay:not(.flip, .stack) .seat,
+  .bay:nth-child(5) .seat {
+    margin-bottom: 2rem;
+  }
+
+  /* how each cube sits, in degrees: --tip tips it up against the fin on its right, --pitch rocks it onto its top or bottom edge, --turn turns it on the page; no two sit alike */
+  .bay:nth-child(1) .seat {
+    --tip: -35;
+    --turn: 4;
+  }
+
+  .bay:nth-child(2) .seat {
+    --pitch: 16;
+    --turn: -9;
+  }
+
+  .bay:nth-child(3) .seat {
+    --tip: 28;
+    --pitch: -6;
+    --turn: 3;
+  }
+
+  .bay:nth-child(4) .seat {
+    --pitch: -20;
+    --tip: 12;
+    --turn: 8;
+  }
+
+  .bay:nth-child(5) .seat {
+    --tip: -30;
+    --pitch: 8;
+    --turn: -5;
+  }
+
+  .seat {
+    grid-area: seat;
+    width: 7.5rem;
+    height: 7.5rem;
+  }
+
+  h3 {
+    grid-area: h;
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  .line {
+    grid-area: line;
+    margin-top: 0.3rem;
+    color: var(--color-soft);
+    text-wrap: balance;
+  }
+
+  .what {
+    grid-area: what;
+    max-width: 34em;
+    margin-top: 1rem;
+    text-wrap: pretty;
+  }
+
+  /* the tools, then the way in right after them */
+  .foot {
+    grid-area: foot;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 2.375rem;
+    margin-top: 1.25rem;
+  }
+
+  .state {
+    color: var(--color-soft);
+    font-size: 0.875rem;
+  }
+
+  /* on a phone each bay is a row of its own, its block beside its name */
+  .bays .bay {
+    @variant phone {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      margin-top: 0;
+      padding: 0;
+      grid-template-columns: 6.5rem 1fr;
+      grid-template-rows: 1fr auto;
+      grid-template-areas: "seat h" "seat line" "what what" "foot foot";
+      column-gap: 1.5rem;
+    }
+  }
+
+  .bays .bay .seat {
+    @variant phone {
+      width: 6.5rem;
+      height: 6.5rem;
+      margin: 0 0 1.25rem;
+      --tip: 0;
+    }
+  }
+
+  .bays .bay h3 {
+    @variant phone {
+      align-self: end;
+    }
+  }
+</style>

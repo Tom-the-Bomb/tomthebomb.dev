@@ -1,0 +1,121 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import { EMAIL } from "../../data/home";
+
+type Props = HTMLAttributes<"button"> & {
+  /** the header's, a size down */
+  small?: boolean;
+  /** how far its tile leans, in degrees */
+  tilt?: number;
+};
+
+const { small, tilt, class: className, ...rest } = Astro.props;
+const lean = tilt != null ? `--r: ${tilt}deg` : undefined;
+---
+
+<button
+  class:list={["link copy", { "text-[0.94rem]": small }, className]}
+  type="button"
+  data-email={EMAIL}
+  {...rest}
+>
+  <span class="row"
+    ><i class="ico" style={lean}
+      ><svg viewBox="0 0 24 24" aria-hidden="true"
+        ><rect width="20" height="16" x="2" y="4" rx="2"></rect><path
+          d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg
+      ></i
+    ><span>Copy email</span></span
+  >
+  <span class="row then"
+    ><i class="ico" style={lean}
+      ><svg viewBox="0 0 24 24" aria-hidden="true"
+        ><path d="M20 6 9 17l-5-5"></path></svg
+      ></i
+    ><span>Copied</span></span
+  >
+  <span class="sr-only" role="status"></span>
+</button>
+
+<script>
+  for (const copy of document.querySelectorAll<HTMLButtonElement>(".copy")) {
+    const email = copy.dataset.email!;
+    const status = copy.querySelector("[role=status]")!;
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        copy.classList.add("copied");
+        status.textContent = "Email copied";
+        setTimeout(() => {
+          copy.classList.remove("copied");
+          status.textContent = "";
+        }, 1600);
+      } catch {
+        location.href = `mailto:${email}`;
+      }
+    });
+  }
+</script>
+
+<style>
+  /* its label rolls over to Copied */
+  .copy {
+    --roll: 2.2em;
+    position: relative;
+    display: inline-grid;
+  }
+
+  .row {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    gap: inherit;
+    transition:
+      translate 0.5s var(--ease-glide) 60ms,
+      opacity 0.25s,
+      visibility 0.5s;
+  }
+
+  .then {
+    opacity: 0;
+    translate: 0 var(--roll);
+    visibility: hidden;
+    transition-delay: 0s;
+  }
+
+  .copied .row {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--roll));
+    visibility: hidden;
+    transition-delay: 0s;
+  }
+
+  .copied .then {
+    opacity: 1;
+    translate: none;
+    visibility: visible;
+    transition-delay: 60ms;
+  }
+
+  /* one label fades out before the other fades in, so they never overlap */
+  @media (prefers-reduced-motion: reduce) {
+    .copy {
+      --roll: 0px;
+    }
+
+    .row {
+      transition-duration: 0.15s !important;
+      transition-delay: 0.15s;
+    }
+
+    .then,
+    .copied .row {
+      transition-delay: 0s;
+    }
+
+    .copied .then {
+      transition-delay: 0.15s;
+    }
+  }
+</style>

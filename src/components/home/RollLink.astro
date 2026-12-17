@@ -1,0 +1,48 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"a"> & { label: string };
+
+const { label, class: className, ...rest } = Astro.props;
+---
+
+<a class:list={["roll", className]} {...rest}
+  ><span data-t={label}>{label}</span></a
+>
+
+<style>
+  /* the label rolls up to a copy of itself */
+  .roll {
+    overflow: clip;
+  }
+
+  span {
+    position: relative;
+    display: inline-block;
+    transition: translate 0.5s var(--ease-glide);
+
+    &::after {
+      content: attr(data-t);
+      content: attr(data-t) / "";
+      position: absolute;
+      left: 0;
+      top: 2em;
+    }
+  }
+
+  @media (hover: hover) {
+    .roll:is(:hover, :focus-visible) > span {
+      translate: 0 -2em;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    span {
+      translate: none !important;
+
+      &::after {
+        display: none;
+      }
+    }
+  }
+</style>

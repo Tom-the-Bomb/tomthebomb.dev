@@ -1,0 +1,101 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"a"> & {
+  /** onward: a section's way on, underlined; open: a project's way in, with an arrow that points up and out */
+  variant?: "onward" | "open";
+};
+
+const { variant = "onward", class: className, ...rest } = Astro.props;
+---
+
+<a class:list={["more", variant, className]} {...rest}
+  ><slot /><span class="go" aria-hidden="true"></span></a
+>
+
+<style>
+  .more {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-soft);
+    font-weight: 550;
+    white-space: nowrap;
+    transition: color 0.25s;
+
+    &:is(:hover, :focus-visible) {
+      color: var(--color-ink);
+    }
+  }
+
+  .onward {
+    color: var(--color-ink);
+    font-size: 1.06rem;
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.24em;
+    text-decoration-color: var(--color-line);
+    transition: text-decoration-color 0.25s;
+
+    &:is(:hover, :focus-visible) {
+      text-decoration-color: var(--color-ink);
+    }
+  }
+
+  /* the arrow leaves and a fresh one comes in behind it */
+  .go {
+    --dx: 110%;
+    --dy: 0%;
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 4 8 8-8 8'/%3E%3C/svg%3E");
+    position: relative;
+    flex: none;
+    width: 0.85rem;
+    height: 0.85rem;
+    margin-left: 0.45rem;
+    overflow: hidden;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: currentColor;
+      mask: var(--arrow) center / contain no-repeat;
+      transition: translate 0.45s var(--ease-glide);
+    }
+
+    &::before {
+      translate: calc(-1 * var(--dx)) calc(-1 * var(--dy));
+    }
+  }
+
+  .open .go {
+    --dy: -110%;
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10M7 17 17 7'/%3E%3C/svg%3E");
+    margin-left: 0.3rem;
+  }
+
+  @media (hover: hover) {
+    .more:is(:hover, :focus-visible) > .go {
+      &::after {
+        translate: var(--dx) var(--dy);
+      }
+
+      &::before {
+        translate: none;
+        transition-delay: 50ms;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .go {
+      &::after {
+        translate: none !important;
+      }
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,105 @@
+---
+import { EMAIL, LINKS } from "../../data/home";
+import dahlia from "../../assets/home/stickers/dahlia.webp";
+import RollLink from "./RollLink.astro";
+
+const o = EMAIL.indexOf("o");
+---
+
+<footer class="page-grid border-rule end items-baseline border-t pt-12 pb-10">
+  <a class="mail" href={`mailto:${EMAIL}`}
+    >{EMAIL.slice(0, o)}<span class="o">o<img src={dahlia.src} alt="" /></span>{
+      EMAIL.slice(o + 1)
+    }</a
+  >
+  <nav
+    aria-label="Elsewhere"
+    class="text-soft phone:col-span-full phone:mt-7 phone:mb-4 phone:justify-self-start col-[1/7] mt-9 flex gap-6 font-[550]"
+  >
+    <RollLink
+      href={LINKS.github}
+      target="_blank"
+      rel="noopener"
+      label="GitHub"
+    />
+    <RollLink
+      href={LINKS.instagram}
+      target="_blank"
+      rel="noopener"
+      label="Instagram"
+    />
+    <RollLink
+      href={LINKS.linkedin}
+      target="_blank"
+      rel="noopener"
+      label="LinkedIn"
+    />
+  </nav>
+  <p
+    class="mark phone:col-span-full phone:justify-self-start col-[11/-1] justify-self-end"
+  >
+    Tom the Bomb
+  </p>
+</footer>
+
+<script>
+  import "../../scripts/dahlia";
+</script>
+
+<style>
+  @reference "../../styles/theme.css";
+
+  .mail {
+    grid-column: 1 / -1;
+    justify-self: start;
+    font-size: 5rem;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.12em;
+    }
+
+    /* as wide as a phone allows */
+    @variant phone {
+      font-size: 8.6vw;
+    }
+  }
+
+  nav a:is(:hover, :focus-visible) {
+    color: var(--color-ink);
+  }
+
+  /* the dahlia is the email's o; it rolls in the first time the footer is in view, into a hollow that waits for it */
+  .o {
+    position: relative;
+    color: transparent;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0.58em;
+      width: 0.5em;
+      height: 0.5em;
+      translate: -50% -50%;
+      border-radius: 50%;
+      box-shadow:
+        inset 0.012em 0.02em 0.035em rgb(17 19 22 / 0.2),
+        inset -0.006em -0.01em 0.02em rgb(255 255 255 / 0.8);
+    }
+
+    & img {
+      position: absolute;
+      left: 50%;
+      top: 0.58em;
+      width: 0.66em;
+      max-width: none;
+      translate: -50% -50%;
+      filter: drop-shadow(0.03em 0.05em 0.04em rgb(17 19 22 / 0.3));
+    }
+  }
+</style>

@@ -1,0 +1,223 @@
+---
+import { JOBS } from "../../data/home";
+import StackIcons from "./StackIcons.astro";
+---
+
+<section
+  class="work page-grid phone:py-16 relative py-24"
+  id="work"
+  aria-labelledby="work-h"
+>
+  <h2 id="work-h" class="phone:pb-10 pb-18">Experience</h2>
+  <ol class="jobs">
+    {
+      JOBS.map(
+        ({ period, name, role, what, tools, logo, share, layout, fin }) => (
+          <li class={layout}>
+            {fin && <i class="fin phone:hidden" aria-hidden="true" />}
+            <span class="seat" data-logo={logo} data-share={share} />
+            <time>{period}</time>
+            <h3>{name}</h3>
+            <p class="role">{role}</p>
+            <p class="what">{what}</p>
+            <StackIcons class="tools" tools={tools} />
+            <i class="fin last phone:hidden" aria-hidden="true" />
+          </li>
+        ),
+      )
+    }
+  </ol>
+</section>
+
+<style>
+  @reference "../../styles/theme.css";
+
+  /* bays between fins, as in projects; Viggle, the current job, is the tall lead bay with its mark as a block, and the rest follow it in date order, left to right, then below */
+  .jobs {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    row-gap: 3.5rem;
+    align-items: start;
+
+    @variant phone {
+      row-gap: 3rem;
+    }
+  }
+
+  li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    padding: 0 3.25rem 0 3rem;
+  }
+
+  li:nth-child(1) {
+    grid-column: 1 / 5;
+    grid-row: 1 / 3;
+    align-self: stretch;
+    padding-left: 2.25rem;
+    --z: 6.5;
+    --up: -2rem;
+    --down: -1rem;
+  }
+
+  li:nth-child(2) {
+    grid-column: 5 / 9;
+    grid-row: 1;
+    --z: 5;
+    --up: -1.5rem;
+    --down: -1rem;
+  }
+
+  li:nth-child(3) {
+    grid-column: 9 / 13;
+    grid-row: 1;
+    margin-top: 3rem;
+    --z: 4;
+    --up: -1rem;
+    --down: -1.5rem;
+  }
+
+  li:nth-child(4) {
+    grid-column: 7 / 11;
+    grid-row: 2;
+    --z: 5.5;
+    --up: -1.5rem;
+    --down: -2rem;
+
+    & .last {
+      --z: 4.5;
+      --up: 0rem;
+      --down: -1rem;
+    }
+  }
+
+  .seat {
+    width: 7.5rem;
+    height: 7.5rem;
+    margin: 0 0 2.5rem 0.5rem;
+    --turn: -6;
+  }
+
+  .side,
+  .flip {
+    grid-template-columns: 5.5rem 1fr;
+    grid-template-areas: "seat time" "seat h" "seat role" "what what" "tools tools";
+    column-gap: 1.75rem;
+
+    & > * {
+      grid-area: var(--a);
+    }
+
+    & .seat {
+      align-self: center;
+      width: 5.5rem;
+      height: 5.5rem;
+      margin: 0;
+    }
+  }
+
+  .flip {
+    grid-template-columns: 1fr 5.5rem;
+    grid-template-areas: "time seat" "h seat" "role seat" "what what" "tools tools";
+  }
+
+  .seat {
+    --a: seat;
+  }
+
+  time {
+    --a: time;
+    color: var(--color-soft);
+    font-size: 0.94rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h3 {
+    --a: h;
+    margin-top: 0.6rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .lead h3 {
+    font-size: 1.9rem;
+    letter-spacing: -0.025em;
+  }
+
+  .side h3 {
+    margin-top: 0.35rem;
+  }
+
+  .role {
+    --a: role;
+    margin-top: 0.4rem;
+    color: var(--color-soft);
+    text-wrap: balance;
+  }
+
+  .what {
+    --a: what;
+    max-width: 34em;
+    margin-top: 1rem;
+    text-wrap: pretty;
+  }
+
+  .tools {
+    --a: tools;
+    margin-top: 1.25rem;
+  }
+
+  li:nth-child(2) .seat {
+    --turn: 6;
+  }
+
+  li:nth-child(4) .seat {
+    --turn: -5;
+  }
+
+  /* the canoe's block tips up against the fin on its right, as Graft's and Lineage's do */
+  .flip .seat {
+    justify-self: end;
+    margin-right: calc(0.4rem - 3.25rem);
+    --turn: 0;
+    --tip: -14;
+
+    @variant phone {
+      --turn: 5;
+    }
+  }
+
+  /* on a phone every job is a row of its own, its block beside its name */
+  .jobs li:nth-child(n) {
+    @variant phone {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      grid-template-columns: 5.5rem 1fr;
+      grid-template-areas: "seat time" "seat h" "seat role" "what what" "tools tools";
+      column-gap: 1.5rem;
+      margin-top: 0;
+      padding: 0;
+    }
+  }
+
+  .jobs li > * {
+    @variant phone {
+      grid-area: var(--a);
+    }
+  }
+
+  .jobs li .seat {
+    @variant phone {
+      align-self: center;
+      justify-self: start;
+      width: 5.5rem;
+      height: 5.5rem;
+      margin: 0;
+      --tip: 0;
+    }
+  }
+</style>

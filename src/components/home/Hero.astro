@@ -1,0 +1,419 @@
+---
+import { LINKS } from "../../data/home";
+import viggle from "../../assets/home/logos/viggle.svg?url";
+import waterloo from "../../assets/home/logos/waterloo.svg?url";
+import CopyEmail from "./CopyEmail.astro";
+import IconLink from "./IconLink.astro";
+
+/** each big word is put together from four slices that slide in from either side */
+const SLICES = [0, 1, 2, 3];
+---
+
+<section class="hero relative" id="top" aria-label="Intro">
+  <h1 class="say">
+    <span class="a"
+      >{
+        SLICES.map((i) => <span aria-hidden={i ? "true" : undefined}>I'm</span>)
+      }</span
+    >{" "}
+    <span class="b"
+      >{
+        SLICES.map((i) => (
+          <span aria-hidden={i ? "true" : undefined}>Tommy,</span>
+        ))
+      }</span
+    >{" "}
+    <span class="c">a developer <br />with a camera.</span>
+  </h1>
+  {Array.from({ length: 5 }, () => <span class="home" aria-hidden="true" />)}
+
+  <div class="me">
+    <p class="at">
+      <span>Now at</span>
+      <a class="tag" href="https://viggle.ai" target="_blank" rel="noopener"
+        ><img class="pad" src={viggle} alt="" />Viggle AI</a
+      >
+      <a
+        class="tag"
+        href="https://uwaterloo.ca/engineering/"
+        target="_blank"
+        rel="noopener"><img src={waterloo} alt="" />Waterloo Engineering</a
+      >
+    </p>
+    <div class="keys">
+      <CopyEmail />
+      <IconLink href={LINKS.github} label="GitHub" tilt={4}>
+        <path
+          d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+        ></path>
+        <path d="M9 18c-4.51 2-5-2-7-2"></path>
+      </IconLink>
+      <IconLink
+        href={LINKS.instagram}
+        label="Instagram"
+        tone="instagram"
+        tilt={-3}
+      >
+        <rect width="20" height="20" x="2" y="2" rx="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <path d="M17.5 6.5h.01"></path>
+      </IconLink>
+      <IconLink href={LINKS.linkedin} label="LinkedIn" tone="linkedin" tilt={5}>
+        <path
+          d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"
+        ></path>
+        <rect width="4" height="12" x="2" y="9"></rect>
+        <circle cx="4" cy="4" r="2"></circle>
+      </IconLink>
+    </div>
+  </div>
+
+  <span class="slab" aria-hidden="true"></span>
+  <div class="under">
+    <p id="held" class="held" aria-live="polite">
+      <span lang="zh">上海</span> Shanghai
+    </p>
+  </div>
+</section>
+
+<style>
+  @reference "../../styles/theme.css";
+
+  .hero {
+    --big: 14.8vw;
+    --line: calc(var(--spacing-bar) + 2.5rem);
+    height: calc(100svh - 7rem);
+    min-height: 40rem;
+
+    /* on a phone it reads top to bottom: the words, the links, then the slab with the blocks round it */
+    @variant phone {
+      --big: 18vw;
+      --line: calc(var(--spacing-bar) + 1.75rem);
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      min-height: 0;
+      padding: var(--line) var(--spacing-gutter) 3.5rem;
+    }
+  }
+
+  .say {
+    position: absolute;
+    inset: 0;
+    font-weight: 600;
+    pointer-events: none;
+
+    @variant phone {
+      position: static;
+      font-size: var(--big);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+  }
+
+  .a,
+  .b {
+    position: absolute;
+    top: var(--line);
+    display: inline-grid;
+    font-size: var(--big);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+
+    & > span {
+      grid-area: 1 / 1;
+    }
+
+    & > span + span {
+      visibility: hidden;
+    }
+
+    @variant phone {
+      position: static;
+    }
+  }
+
+  .a {
+    left: calc(var(--spacing-gutter) - 0.06em);
+
+    @variant phone {
+      margin-left: -0.06em;
+    }
+  }
+
+  .b {
+    --w: 0.12s;
+    right: calc(var(--spacing-gutter) - 0.05em);
+  }
+
+  .c {
+    position: absolute;
+    top: calc(var(--line) + var(--big) + 0.9rem);
+    left: calc(var(--spacing-gutter) + 7 * var(--spacing-col));
+    font-size: 2.1rem;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+
+    @variant phone {
+      position: static;
+      display: block;
+      margin-top: 0.6rem;
+      font-size: 1.75rem;
+    }
+  }
+
+  /* the slices: where each is cut, which way it comes in from, and when */
+  .say span span:nth-child(1) {
+    --t: -0.3em;
+    --b: 0.665em;
+    --dx: -0.5em;
+    --l0: -0.2em;
+    --r0: 100%;
+    --d: 0s;
+  }
+
+  .say span span:nth-child(2) {
+    --t: 0.335em;
+    --b: 0.49em;
+    --dx: 0.45em;
+    --l0: 100%;
+    --r0: -0.2em;
+    --d: 0.07s;
+  }
+
+  .say span span:nth-child(3) {
+    --t: 0.51em;
+    --b: 0.32em;
+    --dx: -0.4em;
+    --l0: -0.2em;
+    --r0: 100%;
+    --d: 0.14s;
+  }
+
+  .say span span:nth-child(4) {
+    --t: 0.68em;
+    --b: -0.3em;
+    --dx: 0.5em;
+    --l0: 100%;
+    --r0: -0.2em;
+    --d: 0.21s;
+  }
+
+  :global(.play) .say :is(.a, .b) > span {
+    visibility: visible;
+    clip-path: inset(var(--t) -0.2em var(--b));
+    animation: slice calc(var(--k) * 0.65s) var(--ease-glide)
+      calc(var(--k) * (var(--d) + var(--w, 0s))) both;
+  }
+
+  @keyframes slice {
+    from {
+      translate: var(--dx) 0;
+      clip-path: inset(var(--t) var(--r0) var(--b) var(--l0));
+    }
+  }
+
+  .home {
+    position: absolute;
+    width: 7.5rem;
+    height: 7.5rem;
+    translate: -50% -50%;
+  }
+
+  .home:nth-child(2) {
+    left: 9.3%;
+    top: calc(var(--line) + var(--big) + 4.6rem);
+    width: 8rem;
+    height: 8rem;
+
+    @variant phone {
+      left: 13.5%;
+      top: calc(100% - 16.75rem);
+      width: 4.75rem;
+      height: 4.75rem;
+    }
+  }
+
+  .home:nth-child(3) {
+    left: 52.6%;
+    top: calc(var(--line) + var(--big) + 16.2rem);
+    width: 6.25rem;
+    height: 6.25rem;
+
+    @variant phone {
+      left: 83%;
+      top: calc(var(--line) + var(--big) + 3.4rem);
+      width: 4.5rem;
+      height: 4.5rem;
+    }
+  }
+
+  .home:nth-child(4) {
+    left: 92.4%;
+    top: calc(var(--line) + var(--big) + 5.4rem);
+    width: 7rem;
+    height: 7rem;
+
+    @variant phone {
+      left: 88.5%;
+      top: calc(100% - 10rem);
+      width: 4.75rem;
+      height: 4.75rem;
+    }
+  }
+
+  .home:nth-child(5) {
+    left: 14.6%;
+    top: 89%;
+    width: 6.5rem;
+    height: 6.5rem;
+
+    @variant phone {
+      left: 13.5%;
+      top: calc(100% - 8.75rem);
+      width: 4.25rem;
+      height: 4.25rem;
+    }
+  }
+
+  .home:nth-child(6) {
+    left: 77%;
+    top: calc(var(--line) + var(--big) + 19.4rem);
+
+    @variant phone {
+      left: 88%;
+      top: calc(100% - 18.25rem);
+      width: 4.5rem;
+      height: 4.5rem;
+    }
+  }
+
+  .me {
+    position: absolute;
+    left: calc(var(--spacing-gutter) + 7 * var(--spacing-col));
+    top: calc(var(--line) + var(--big) + 0.9rem + 4.54rem + 1.9rem);
+    display: grid;
+    gap: 1.1rem;
+
+    @variant phone {
+      position: static;
+      margin-top: 1.75rem;
+    }
+  }
+
+  .at {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.94rem;
+    line-height: 1;
+
+    & > span {
+      margin-right: 0.4rem;
+      color: var(--color-soft);
+    }
+
+    @variant phone {
+      flex-wrap: wrap;
+      row-gap: 0.6rem;
+
+      & > span {
+        flex-basis: 100%;
+      }
+    }
+  }
+
+  .keys {
+    display: flex;
+    gap: 0.6rem 1.75rem;
+
+    @variant phone {
+      display: grid;
+      grid-template-columns: repeat(2, max-content);
+      gap: 0.4rem 2rem;
+    }
+  }
+
+  /* a place I'm at, on a small white pill */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.25rem;
+    padding: 0 0.9rem 0 0.3rem;
+    border-radius: 99px;
+    background: var(--color-tile);
+    box-shadow:
+      0 0 0 1px var(--color-hair),
+      0.064rem 0.1rem 0.16rem var(--color-low),
+      0.32rem 0.5rem 0.7rem -0.45rem var(--color-drop);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: translate 0.3s var(--ease-glide);
+
+    & img {
+      width: 1.625rem;
+      height: 1.625rem;
+      border-radius: 50%;
+      object-fit: contain;
+    }
+
+    & .pad {
+      padding: 0.3rem;
+      background: #fff;
+      box-shadow: 0 0 0 1px rgb(17 19 22 / 0.08);
+    }
+
+    @media (hover: hover) {
+      &:is(:hover, :focus-visible) {
+        translate: 0 -2px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      translate: none !important;
+    }
+  }
+
+  .slab {
+    position: absolute;
+    left: 33%;
+    top: calc(var(--spacing-bar) + 2rem);
+    width: 22rem;
+    height: 26.47rem;
+    translate: -50% 0;
+
+    @variant phone {
+      position: static;
+      align-self: center;
+      width: 10rem;
+      height: 12.03rem;
+      margin-top: 3.5rem;
+      translate: none;
+    }
+  }
+
+  .under {
+    position: absolute;
+    left: 33%;
+    top: calc(var(--spacing-bar) + 2rem + 26.47rem + 1.75rem);
+    width: 22rem;
+    translate: -50% 0;
+
+    @variant phone {
+      position: static;
+      align-self: center;
+      width: 10rem;
+      margin-top: 1.1rem;
+      translate: none;
+    }
+  }
+
+  .held {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+</style>

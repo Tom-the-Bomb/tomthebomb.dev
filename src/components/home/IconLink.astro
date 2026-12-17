@@ -1,0 +1,45 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"a"> & {
+  href: string;
+  label: string;
+  /** the tile's own colours: Instagram's gradient or LinkedIn's blue; dark by default */
+  tone?: "instagram" | "linkedin";
+  /** how far its tile leans, in degrees */
+  tilt?: number;
+};
+
+const { href, label, tone, tilt, class: className, ...rest } = Astro.props;
+---
+
+<a
+  class:list={["link", className]}
+  href={href}
+  target="_blank"
+  rel="noopener"
+  {...rest}
+>
+  <i
+    class:list={["ico", tone]}
+    style={tilt != null ? `--r: ${tilt}deg` : undefined}
+    ><svg viewBox="0 0 24 24" aria-hidden="true"><slot /></svg></i
+  ><span>{label}</span>
+</a>
+
+<style>
+  .instagram {
+    background-color: #d62976;
+    background-image: radial-gradient(
+      circle at 30% 107%,
+      #fdf497 0%,
+      #fd5949 45%,
+      #d6249f 60%,
+      #285aeb 90%
+    );
+  }
+
+  .linkedin {
+    background: #0a66c2;
+  }
+</style>

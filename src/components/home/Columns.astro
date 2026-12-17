@@ -1,0 +1,55 @@
+---
+interface Props {
+  /** in the header, where they show only once the page scrolls under it */
+  bar?: boolean;
+}
+
+const { bar } = Astro.props;
+---
+
+<div class:list={["cols", { bar }]} aria-hidden="true">
+  {Array.from({ length: 12 }, (_, n) => <i style={`--n: ${n}`} />)}
+  <i class="last"></i>
+</div>
+
+<style>
+  @reference "../../styles/theme.css";
+
+  .cols {
+    position: fixed;
+    inset: 0;
+    background: var(--light);
+    pointer-events: none;
+  }
+
+  .bar {
+    position: absolute;
+    background: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  :global(.scrolled) .bar {
+    opacity: 1;
+  }
+
+  i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--spacing-gutter) + var(--n) * var(--spacing-col));
+    width: 1px;
+    background: var(--color-hair);
+  }
+
+  .last {
+    left: calc(100% - var(--spacing-gutter) - 1px);
+  }
+
+  /* every other line, so a phone has six columns */
+  i:nth-child(even) {
+    @variant phone {
+      display: none;
+    }
+  }
+</style>

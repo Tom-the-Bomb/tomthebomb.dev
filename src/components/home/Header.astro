@@ -1,0 +1,122 @@
+---
+import Columns from "./Columns.astro";
+import CopyEmail from "./CopyEmail.astro";
+import RollLink from "./RollLink.astro";
+
+const SECTIONS = [
+  ["projects", "Projects"],
+  ["work", "Work"],
+  ["photos", "Photos"],
+];
+---
+
+<header class="top page-grid h-bar fixed inset-x-0 top-0 items-center">
+  <Columns bar />
+  <a class="mark col-span-3" href="#top">Tom the Bomb</a>
+  <nav aria-label="Sections" class="contents">
+    {
+      SECTIONS.map(([id, label]) => (
+        <RollLink class="section" href={`#${id}`} label={label} />
+      ))
+    }
+  </nav>
+  <CopyEmail class="col-start-12 justify-self-end" small tilt={3} />
+</header>
+
+<script>
+  const root = document.documentElement;
+  const hero = document.querySelector(".hero")!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".top nav a")];
+  const marks = links.map((a) => document.querySelector(a.hash)!);
+
+  function header() {
+    root.classList.toggle("scrolled", scrollY > 8);
+    root.classList.toggle(
+      "past",
+      hero.getBoundingClientRect().bottom < innerHeight * 0.3,
+    );
+    const on = marks.findLastIndex(
+      (s) => s.getBoundingClientRect().top < innerHeight * 0.45,
+    );
+    links.forEach((a, i) =>
+      i === on
+        ? a.setAttribute("aria-current", "true")
+        : a.removeAttribute("aria-current"),
+    );
+  }
+  addEventListener("scroll", header, { passive: true });
+  header();
+</script>
+
+<style>
+  @reference "../../styles/theme.css";
+
+  /* at the top it lies on the page, under the glass; once the page scrolls under it, it stands over everything */
+  .top {
+    z-index: 3;
+    transition:
+      background-color 0.3s,
+      box-shadow 0.3s;
+  }
+
+  :global(.scrolled) .top {
+    z-index: 20;
+    background: var(--light), var(--color-paper);
+    background-attachment: fixed;
+    box-shadow: 0 1px 0 var(--color-rule);
+  }
+
+  /* the box reaches down over the underline, so the label's rollover clip keeps it */
+  .section {
+    position: relative;
+    padding-bottom: 0.5rem;
+    margin-bottom: -0.5rem;
+    color: var(--color-soft);
+    font-weight: 550;
+    transition: color 0.2s;
+
+    &:first-child {
+      grid-column-start: 9;
+    }
+
+    &:hover,
+    &[aria-current] {
+      color: var(--color-ink);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: 0.15rem;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--color-ink);
+      transition: right 0.4s var(--ease-glide);
+    }
+
+    &[aria-current]::after {
+      right: calc(100% - 1.25rem);
+    }
+
+    @variant phone {
+      display: none;
+    }
+  }
+
+  /* the email shows once the hero is mostly gone */
+  .copy {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s,
+      visibility 0s 0.3s;
+  }
+
+  :global(.past) .copy {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+</style>

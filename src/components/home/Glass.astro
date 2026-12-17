@@ -1,0 +1,47 @@
+<canvas
+  class="glass pointer-events-none absolute top-0 left-0 z-5 w-full"
+  aria-hidden="true"></canvas>
+<p class="tip" aria-hidden="true"></p>
+
+<script>
+  import "../../scripts/intro";
+</script>
+
+<style>
+  /* the name of the block under the pointer */
+  .tip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 7;
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    background: var(--color-tile);
+    box-shadow:
+      0 0 0 1px var(--color-hair),
+      0.064rem 0.1rem 0.16rem var(--color-low),
+      0.48rem 0.75rem 1.25rem -0.75rem var(--color-drop);
+    font-size: 0.875rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .tip.on {
+    opacity: 1;
+  }
+
+  /* filled in by the glass */
+  .tip :global(b) {
+    font-weight: 650;
+  }
+
+  .tip :global(span) {
+    color: var(--color-soft);
+  }
+</style>
