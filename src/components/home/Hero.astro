@@ -264,6 +264,18 @@ const SLICES = [0, 1, 2, 3];
   }
 
   .home:nth-child(5) {
+    left: 77%;
+    top: calc(var(--line) + var(--big) + 19.4rem);
+
+    @variant phone {
+      left: 88%;
+      top: calc(100% - 18.25rem);
+      width: 4.5rem;
+      height: 4.5rem;
+    }
+  }
+
+  .home:nth-child(6) {
     left: 14.6%;
     top: 89%;
     width: 6.5rem;
@@ -274,18 +286,6 @@ const SLICES = [0, 1, 2, 3];
       top: calc(100% - 8.75rem);
       width: 4.25rem;
       height: 4.25rem;
-    }
-  }
-
-  .home:nth-child(6) {
-    left: 77%;
-    top: calc(var(--line) + var(--big) + 19.4rem);
-
-    @variant phone {
-      left: 88%;
-      top: calc(100% - 18.25rem);
-      width: 4.5rem;
-      height: 4.5rem;
     }
   }
 
