@@ -2,11 +2,11 @@
 import type { HTMLAttributes } from "astro/types";
 
 type Props = HTMLAttributes<"a"> & {
-  /** onward: a section's way on, underlined; open: a project's way in, with an arrow that points up and out */
-  variant?: "onward" | "open";
+  /** open: a project's way in, with an arrow that points up and out */
+  variant?: "open";
 };
 
-const { variant = "onward", class: className, ...rest } = Astro.props;
+const { variant, class: className, ...rest } = Astro.props;
 ---
 
 <a class:list={["more", variant, className]} {...rest}
@@ -24,20 +24,6 @@ const { variant = "onward", class: className, ...rest } = Astro.props;
 
     &:is(:hover, :focus-visible) {
       color: var(--color-ink);
-    }
-  }
-
-  .onward {
-    color: var(--color-ink);
-    font-size: 1.06rem;
-    text-decoration: underline;
-    text-decoration-thickness: 0.06em;
-    text-underline-offset: 0.24em;
-    text-decoration-color: var(--color-line);
-    transition: text-decoration-color 0.25s;
-
-    &:is(:hover, :focus-visible) {
-      text-decoration-color: var(--color-ink);
     }
   }
 

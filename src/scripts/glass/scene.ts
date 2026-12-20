@@ -1,6 +1,7 @@
 import { PLACES, PROJECTS, type Place, type Project } from "../../data/home";
 import { pageCopy } from "./page";
 import { glass, type Light, type Renderer, type Solid } from "./renderer";
+import { clack } from "./sound";
 
 const $ = <T extends Element = HTMLElement>(s: string) =>
   document.querySelector<T>(s)!;
@@ -622,6 +623,13 @@ function at(b: Block, scroll: number) {
 }
 
 const STEP = 1 / 240;
+const touching = new Set<number>();
+const knock = (speed: number, x: number, ...pieces: Thing[]) =>
+  clack(
+    clamp((speed / unit - 40) / 1200, 0, 1),
+    (x / W) * 2 - 1,
+    pieces.map((p) => [p, p.w / unit]),
+  );
 function physics(scroll: number) {
   cursor.vx *= 0.98;
   cursor.vy *= 0.98;
@@ -686,7 +694,6 @@ function physics(scroll: number) {
     }
     b.x += b.vx * STEP;
     b.y += b.vy * STEP;
-    b.x = clamp(b.x, reach * 0.4, W - reach * 0.4);
     const eased = grip ? 0 : (hover === b ? 0.4 : 1) * (1 - b.e);
     const sat = ease(b.e);
     // a block only leans into its own motion when thrown, never while the scroll carries it
@@ -706,19 +713,26 @@ function physics(scroll: number) {
   // every small acrylic, project or job, pushes the others aside
   const small = [...blocks, ...logos];
   small.forEach((a, i) => {
-    for (const b of small.slice(i + 1)) {
+    small.slice(i + 1).forEach((b, j) => {
       const dx = b.x - a.x;
       const dy = b.y - a.y;
       const gap = Math.hypot(dx, dy) || 1;
       const over = (a.w + b.w) * 0.56 - gap;
-      if (over <= 0) continue;
+      const pair = i * small.length + j;
+      // pushed apart every step, a pair only parts for good once a little gap opens, so one knock sounds once
+      if (over < -2 * unit) touching.delete(pair);
+      if (over <= 0) return;
       const [nx, ny] = [dx / gap, dy / gap];
+      if (!touching.has(pair)) {
+        touching.add(pair);
+        knock((a.vx - b.vx) * nx + (a.vy - b.vy) * ny, (a.x + b.x) / 2, a, b);
+      }
       const [wa, wb] = held === a ? [0, 1] : held === b ? [1, 0] : [0.5, 0.5];
       a.x -= nx * over * wa;
       a.y -= ny * over * wa;
       b.x += nx * over * wb;
       b.y += ny * over * wb;
-    }
+    });
   });
 }
 const lean = (b: Block, k: number) => b.p.lean[k] * RAD;
@@ -978,8 +992,10 @@ function poses(scroll: number) {
     one.who = l;
     list.push(one);
   }
-  // lowest first: a block lifted over another is drawn after it, and sees it through itself
-  return list.sort((a, b) => a.at[2] - b.at[2]);
+  // the slab first, as nothing goes under it, then lowest first: a block lifted over another is drawn after it, and sees it through itself
+  return list.sort(
+    (a, b) => +(b.who === slab) - +(a.who === slab) || a.at[2] - b.at[2],
+  );
 }
 
 /* input */

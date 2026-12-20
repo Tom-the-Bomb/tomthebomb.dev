@@ -30,8 +30,11 @@ export function pageCopy(
       scale: k,
       // hidden rather than left out, so the words around a block keep their places
       onCloneEachNode: (n) => {
-        if (n instanceof HTMLElement && n.matches(OWN))
+        if (!(n instanceof HTMLElement)) return;
+        if (n.matches(OWN))
           n.style.setProperty("visibility", "hidden", "important");
+        // Safari paints a shadow in this copy as a hard grey box that ignores rounded corners, so the copy goes without
+        n.style.setProperty("box-shadow", "none", "important");
       },
       // the load-in holds the page back while it is first copied, and a part may be set off its place
       style: { opacity: "1", translate: "none" },

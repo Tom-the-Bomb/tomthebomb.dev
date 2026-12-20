@@ -88,13 +88,10 @@ import ArrowLink from "./ArrowLink.astro";
 
   /* one lead album between tall fins, the rest staggered round it; the aquariums in a tank of their own */
   .note {
-    grid-column: 1 / 7;
-    grid-row: 2;
-    max-width: 26em;
-    margin-top: 1.25rem;
-    font-size: 1.25rem;
-    line-height: 1.4;
-    text-wrap: pretty;
+    grid-column: 6 / 11;
+    max-width: 34em;
+    color: var(--color-soft);
+    text-wrap: balance;
 
     @variant phone {
       grid-column: 1 / -1;
@@ -105,12 +102,10 @@ import ArrowLink from "./ArrowLink.astro";
 
   .all {
     grid-column: 11 / -1;
-    grid-row: 1;
     justify-self: end;
 
     @variant phone {
       grid-column: 1 / -1;
-      grid-row: 3;
       justify-self: start;
       margin-top: 0.75rem;
     }
@@ -296,7 +291,7 @@ import ArrowLink from "./ArrowLink.astro";
     padding-right: 2.75rem;
 
     & h3 {
-      font-size: 2rem;
+      font-size: 1.6rem;
       font-weight: 500;
       line-height: 1.15;
       letter-spacing: -0.025em;
